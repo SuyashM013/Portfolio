@@ -1,0 +1,182 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --app-font-sans: 'Space Grotesk', sans-serif;
+  --app-font-serif: 'Fraunces', serif;
+  --app-font-mono: 'DM Mono', monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #f4f0e5;
+  overflow-x: hidden;
+  font-family: var(--app-font-sans);
+  color: #293342;
+}
+
+::selection {
+  background: #eb725b;
+  color: #f4f0e5;
+}
+
+.portfolio-shell {
+  min-height: 100dvh;
+  background: #f4f0e5;
+  color: #293342;
+  position: relative;
+}
+
+.portfolio-shell::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 30;
+  opacity: 0.075;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");
+}
+
+.display {
+  font-family: var(--app-font-serif);
+}
+
+.mono {
+  font-family: var(--app-font-mono);
+}
+
+.eyebrow {
+  font-family: var(--app-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #a35a4f;
+}
+
+.section-rule {
+  border-top: 1px solid rgba(41, 51, 66, 0.2);
+}
+
+.ink-button {
+  border: 1px solid #293342;
+  background: #293342;
+  color: #f4f0e5;
+  transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+.ink-button:hover {
+  transform: translateY(-3px);
+  background: #eb725b;
+  border-color: #eb725b;
+}
+
+.paper-button {
+  border: 1px solid rgba(41, 51, 66, 0.45);
+  color: #293342;
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+.paper-button:hover {
+  transform: translateY(-3px);
+  background: #e7d6a5;
+}
+
+.object-shadow {
+  box-shadow: 0 22px 0 rgba(41, 51, 66, 0.1), 0 30px 40px rgba(41, 51, 66, 0.14);
+}
+
+.grid-paper {
+  background-image: linear-gradient(rgba(41, 51, 66, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(41, 51, 66, 0.09) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.sketch-circle {
+  border: 1px solid rgba(41, 51, 66, 0.45);
+  border-radius: 50%;
+}
+
+.vertical-label {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.project-card {
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease;
+}
+.project-card:hover {
+  transform: translateY(-8px) rotate(-0.45deg);
+  box-shadow: 10px 16px 0 rgba(41, 51, 66, 0.12);
+}
+.project-card:nth-child(2n):hover {
+  transform: translateY(-8px) rotate(0.45deg);
+}
+
+.line-draw {
+  stroke-dasharray: 600;
+  stroke-dashoffset: 600;
+  animation: draw 2s 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes floatObject {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-8deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(-3deg);
+  }
+}
+@keyframes floatObjectAlt {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(10deg);
+  }
+  50% {
+    transform: translate3d(8px, -10px, 0) rotate(5deg);
+  }
+}
+.float-object {
+  animation: floatObject 6s ease-in-out infinite;
+}
+.float-object-alt {
+  animation: floatObjectAlt 7s 1s ease-in-out infinite;
+}
+
+.timeline-line {
+  position: relative;
+}
+.timeline-line::before {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 12px;
+  bottom: 0;
+  width: 1px;
+  background: rgba(41, 51, 66, 0.25);
+}
+.timeline-dot {
+  box-shadow: 0 0 0 5px #f4f0e5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
