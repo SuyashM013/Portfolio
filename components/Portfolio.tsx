@@ -31,6 +31,8 @@ const projects = [
     stack: ['Next.js', 'Node.js', 'MongoDB'],
     color: '#d5e4d8',
     accent: '#37735e',
+    github: 'https://github.com/suyashmishra013/KidsLe',
+    live: 'https://kidsle.vercel.app/',
   },
   {
     number: '02',
@@ -195,14 +197,17 @@ export default function Portfolio() {
 
   return (
     <main className="portfolio-shell">
+
+      {/* NAVIGATION BAR  */}
       <nav className="fixed left-0 right-0 top-0 z-40 border-b border-[#293342]/15 bg-[#f4f0e5]/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-[1380px] items-center justify-between px-5 py-4 sm:px-8 lg:px-12">
-          
+
           <button onClick={() => scrollTo('top')} className="flex items-center gap-3 text-left" data-testid="button-home">
             <span className="grid h-9 w-9 place-items-center border border-[#293342] text-sm font-bold">SM</span>
-            <span className="hidden text-sm font-semibold tracking-tight sm:block">
-              Suyash Mishra <span className="font-normal text-[#293342]/50">/ journal notes</span>
+            <span className=" text-sm font-semibold tracking-tight uppercase sm:block">
+              Suyash Mishra
             </span>
+
           </button>
           <div className="hidden items-center gap-7 md:flex">
             {navItems.map(([num, label]) => (
@@ -218,18 +223,21 @@ export default function Portfolio() {
             ))}
           </div>
 
-          <a
-            href="mailto:mishrasuyash013@gmail.com"
-            className="hidden items-center gap-2 text-xs font-semibold md:flex"
-            data-testid="link-nav-contact"
-          >
-            Let&apos;s talk <ArrowUpRight size={14} />
-          </a>
+          <div className="hidden items-center gap-5  md:flex">
 
+            <a
+              href="mailto:mishrasuyash013@gmail.com"
+              className="hidden items-center gap-2 text-xs font-semibold md:flex"
+              data-testid="link-nav-contact"
+            >
+              Let&apos;s talk <ArrowUpRight size={14} />
+            </a>
 
-          <button>
-            
-          </button>
+            <button onClick={() => window.open('https://drive.google.com/file/d/19ACnrY_BNPwnvJRuJVZTRmptC9IIsZ0c/view?usp=sharinghttps://www.linkedin.com/in/suyash-mishra-013/', '_blank')} className="hidden items-center gap-2 text-xs font-semibold md:flex bg-[#f4f0e5]/80 px-3 py-2 " data-testid="link-nav-linkedin">
+              Resume <ArrowDown size={14} />
+            </button>
+          </div>
+
 
           <button
             onClick={() => setMenuOpen(!menuOpen)}
@@ -258,18 +266,19 @@ export default function Portfolio() {
         )}
       </nav>
 
+
+      {/* TOP SECTION - 1st Section */}
       <section
         id="top"
         className="relative mx-auto flex min-h-[760px] max-w-[1380px] items-center overflow-hidden px-5 pb-16 pt-36 sm:px-8 lg:min-h-[860px] lg:px-12"
       >
-        <div className="absolute right-[-50px] top-32 hidden rotate-90 lg:block vertical-label mono text-[10px] tracking-[.35em] text-[#293342]/45">
-          Bhopal · 23.2599° N / 77.4126° E
-        </div>
+
         <div className="grid w-full gap-12 lg:grid-cols-[1fr_.8fr] lg:items-center">
           <div className="relative z-10">
             <MotionIn>
-              <div className="eyebrow mb-7">Independent builder · 2025 edition</div>
+              <div className="eyebrow mb-7">Independent builder · 2026 edition</div>
             </MotionIn>
+
             <MotionIn delay={0.08}>
               <h1 className="display max-w-[790px] text-[clamp(4rem,10vw,9rem)] leading-[.84] tracking-[-.065em] text-[#293342]">
                 Make it
@@ -277,12 +286,14 @@ export default function Portfolio() {
                 <span className="ml-[.12em] text-[#a35a4f]">tangible.</span>
               </h1>
             </MotionIn>
+
             <MotionIn delay={0.16}>
               <p className="mt-9 max-w-[480px] text-base leading-7 text-[#293342]/70 sm:text-lg">
-                I&apos;m Suyash — a full-stack developer from Bhopal who turns complicated technology
+                I&apos;m Suyash — a full-stack developer  who turns complicated technology
                 into things you can feel, use, and remember.
               </p>
             </MotionIn>
+
             <MotionIn delay={0.24} className="mt-9 flex flex-wrap items-center gap-3">
               <button
                 onClick={() => scrollTo('builds')}
@@ -299,6 +310,7 @@ export default function Portfolio() {
                 Start a conversation <ArrowUpRight size={15} />
               </a>
             </MotionIn>
+
             <MotionIn delay={0.32} className="mt-14 flex items-center gap-4">
               <span className="h-px w-16 bg-[#293342]/30" />
               <span className="mono text-[10px] uppercase tracking-[.18em] text-[#293342]/55">
@@ -306,6 +318,7 @@ export default function Portfolio() {
               </span>
             </MotionIn>
           </div>
+
           <MotionIn
             className="relative flex min-h-[340px] items-center justify-center lg:min-h-[520px]"
             delay={0.2}
@@ -326,18 +339,26 @@ export default function Portfolio() {
             </div>
           </MotionIn>
         </div>
+
+
         <div className="absolute bottom-10 left-5 right-5 flex items-center justify-between border-t border-[#293342]/20 pt-3 sm:left-8 sm:right-8 lg:left-12 lg:right-12">
+
           <span className="mono text-[10px] uppercase tracking-[.16em] text-[#293342]/55">
+
             01 — field note / introduction
           </span>
+
           <span className="mono text-[10px] text-[#293342]/55">© 2025</span>
         </div>
       </section>
 
+      {/* ABOUT SECTION - 2nd Section */}
       <section id="about" className="bg-[#293342] text-[#f4f0e5]">
         <div className="mx-auto grid max-w-[1380px] gap-14 px-5 py-24 sm:px-8 lg:grid-cols-[.75fr_1.25fr] lg:px-12 lg:py-32">
           <MotionIn>
+
             <SectionLabel number="01">The person behind the pixels</SectionLabel>
+
             <div className="display text-4xl leading-tight text-[#e7d6a5] sm:text-5xl">
               A developer&apos;s notebook, not a checklist.
             </div>
@@ -347,9 +368,7 @@ export default function Portfolio() {
               </span>
               <div>
                 <div className="text-sm font-semibold">Suyash Mishra</div>
-                <div className="mono text-[10px] uppercase tracking-widest text-[#f4f0e5]/50">
-                  Bhopal, Madhya Pradesh
-                </div>
+
               </div>
             </div>
           </MotionIn>
@@ -367,7 +386,7 @@ export default function Portfolio() {
             </p>
             <div className="mt-10 grid grid-cols-2 gap-7 border-t border-[#f4f0e5]/20 pt-6 sm:grid-cols-3">
               <div>
-                <div className="display text-3xl text-[#eb725b]">04</div>
+                <div className="display text-3xl text-[#eb725b]">08</div>
                 <div className="mono mt-1 text-[10px] uppercase tracking-wider text-[#f4f0e5]/50">
                   featured builds
                 </div>
@@ -389,6 +408,7 @@ export default function Portfolio() {
         </div>
       </section>
 
+      {/* PROJECTS SECTION - 3rd Section */}
       <section id="builds" className="mx-auto max-w-[1380px] px-5 py-24 sm:px-8 lg:px-12 lg:py-32">
         <MotionIn>
           <SectionLabel number="02">Selected builds</SectionLabel>
@@ -406,20 +426,26 @@ export default function Portfolio() {
             alive.
           </MotionIn>
         </div>
+
+        {/* PROJECTS CARDS */}
         <div className="grid gap-5 md:grid-cols-2">
           {projects.map((project, index) => (
+
             <MotionIn key={project.title} delay={index * 0.06}>
+
               <article
                 className="project-card relative min-h-[360px] overflow-hidden border border-[#293342]/20 p-6"
                 style={{ backgroundColor: project.color }}
                 data-testid={`card-project-${index}`}
               >
+
                 <div className="flex items-start justify-between">
                   <span className="mono text-xs text-[#293342]/55">{project.number}</span>
                   <span className="mono text-[10px] uppercase tracking-[.15em] text-[#293342]/55">
                     {project.year}
                   </span>
                 </div>
+
                 <div
                   className="absolute right-[-30px] top-16 h-48 w-48 rounded-full border-[24px] opacity-20"
                   style={{ borderColor: project.accent }}
@@ -428,6 +454,7 @@ export default function Portfolio() {
                   className="absolute right-12 top-28 h-28 w-28 rotate-12 border-2 opacity-60"
                   style={{ borderColor: project.accent }}
                 />
+
                 <div className="relative mt-24 max-w-sm">
                   <div className="eyebrow" style={{ color: project.accent }}>
                     {project.type}
@@ -445,14 +472,23 @@ export default function Portfolio() {
                     ))}
                   </div>
                 </div>
-                <div className="absolute bottom-6 right-6 grid h-10 w-10 place-items-center rounded-full border border-[#293342]/40 transition-transform hover:rotate-45">
-                  <ArrowUpRight size={17} />
+
+                <div className="flex absolute bottom-3 right-3 gap-2 flex-col  justify-end items-end ">
+
+
+                  <button className="ink-button inline-flex items-center gap-2 px-4 py-3 text-sm font-semibold" onClick={() => window.open(project.github, '_blank')}>Github <ArrowUpRight size={17} /></button>
+
+                  <button className="ink-button inline-flex items-center gap-2 px-4 py-3 text-sm font-semibold" onClick={() => window.open(project.live, '_blank')}>See Live <ArrowUpRight size={17} /></button>
                 </div>
+
+
               </article>
             </MotionIn>
           ))}
         </div>
       </section>
+
+
 
       <section id="toolkit" className="bg-[#d5e4d8]">
         <div className="mx-auto max-w-[1380px] px-5 py-24 sm:px-8 lg:px-12 lg:py-32">
@@ -597,11 +633,10 @@ export default function Portfolio() {
                 <button
                   key={tab}
                   onClick={() => setActiveNote(tab)}
-                  className={`border px-4 py-2 mono text-[10px] uppercase tracking-[.14em] transition-colors ${
-                    activeNote === tab
-                      ? 'border-[#eb725b] bg-[#eb725b] text-[#f4f0e5]'
-                      : 'border-[#f4f0e5]/25 text-[#f4f0e5]/60 hover:border-[#e7d6a5]'
-                  }`}
+                  className={`border px-4 py-2 mono text-[10px] uppercase tracking-[.14em] transition-colors ${activeNote === tab
+                    ? 'border-[#eb725b] bg-[#eb725b] text-[#f4f0e5]'
+                    : 'border-[#f4f0e5]/25 text-[#f4f0e5]/60 hover:border-[#e7d6a5]'
+                    }`}
                   data-testid={`button-note-${tab}`}
                 >
                   {tab}
