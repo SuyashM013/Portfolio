@@ -69,6 +69,7 @@ body {
   color: #f4f0e5;
   transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
 }
+
 .ink-button:hover {
   transform: translateY(-3px);
   background: #eb725b;
@@ -80,6 +81,7 @@ body {
   color: #293342;
   transition: transform 0.25s ease, background-color 0.25s ease;
 }
+
 .paper-button:hover {
   transform: translateY(-3px);
   background: #e7d6a5;
@@ -108,10 +110,12 @@ body {
 .project-card {
   transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease;
 }
+
 .project-card:hover {
   transform: translateY(-8px) rotate(-0.45deg);
   box-shadow: 10px 16px 0 rgba(41, 51, 66, 0.12);
 }
+
 .project-card:nth-child(2n):hover {
   transform: translateY(-8px) rotate(0.45deg);
 }
@@ -121,6 +125,7 @@ body {
   stroke-dashoffset: 600;
   animation: draw 2s 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
+
 @keyframes draw {
   to {
     stroke-dashoffset: 0;
@@ -128,26 +133,33 @@ body {
 }
 
 @keyframes floatObject {
+
   0%,
   100% {
     transform: translate3d(0, 0, 0) rotate(-8deg);
   }
+
   50% {
     transform: translate3d(0, -14px, 0) rotate(-3deg);
   }
 }
+
 @keyframes floatObjectAlt {
+
   0%,
   100% {
     transform: translate3d(0, 0, 0) rotate(10deg);
   }
+
   50% {
     transform: translate3d(8px, -10px, 0) rotate(5deg);
   }
 }
+
 .float-object {
   animation: floatObject 6s ease-in-out infinite;
 }
+
 .float-object-alt {
   animation: floatObjectAlt 7s 1s ease-in-out infinite;
 }
@@ -155,6 +167,7 @@ body {
 .timeline-line {
   position: relative;
 }
+
 .timeline-line::before {
   content: '';
   position: absolute;
@@ -164,6 +177,7 @@ body {
   width: 1px;
   background: rgba(41, 51, 66, 0.25);
 }
+
 .timeline-dot {
   box-shadow: 0 0 0 5px #f4f0e5;
 }
@@ -172,11 +186,50 @@ body {
   html {
     scroll-behavior: auto;
   }
+
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* PROJECT CAROUSEL */
+
+.project-carousel {
+  isolation: isolate;
+}
+
+.project-card {
+  transform-origin: center center;
+  will-change: transform, filter;
+  backface-visibility: hidden;
+}
+
+.project-card:hover {
+  border-color: rgba(41, 51, 66, 0.5);
+}
+
+/* Smooth scrollbar */
+.project-carousel ::-webkit-scrollbar {
+  height: 4px;
+}
+
+.project-carousel ::-webkit-scrollbar-track {
+  background: rgba(41, 51, 66, 0.08);
+}
+
+.project-carousel ::-webkit-scrollbar-thumb {
+  background: rgba(163, 90, 79, 0.55);
+  border-radius: 20px;
+}
+
+/* Touch devices */
+@media (hover: none) {
+  .project-card {
+    filter: none !important;
   }
 }
