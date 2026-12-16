@@ -14,6 +14,7 @@ import {
   Terminal,
   X,
 } from 'lucide-react';
+import Project from '@/components/Project'
 
 const reveal = {
   hidden: { opacity: 0, y: 22 },
@@ -235,8 +236,8 @@ export default function Portfolio() {
   const [copied, setCopied] = useState(false);
   const [activeNote, setActiveNote] = useState<'now' | 'learn' | 'play'>('now');
 
-  const [activeProject, setActiveProject] = useState(null);
-  const [expandedProject, setExpandedProject] = useState(null);
+  // const [activeProject, setActiveProject] = useState(null);
+  // const [expandedProject, setExpandedProject] = useState(null);
 
   const copyEmail = async () => {
     await navigator.clipboard?.writeText('mishrasuyash013@gmail.com');
@@ -463,27 +464,35 @@ export default function Portfolio() {
       </section>
 
       {/* PROJECTS SECTION - 3rd Section */}
-      {/* <section id="builds" className="mx-auto max-w-[1380px] px-5 py-24 sm:px-8 lg:px-12 lg:py-32">
-        <MotionIn>
-          <SectionLabel number="02">Selected builds</SectionLabel>
-        </MotionIn>
-        
-        <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <MotionIn>
-            <h2 className="display max-w-2xl text-5xl leading-[.95] tracking-tight sm:text-7xl">
-              Ideas I refused
-              <br />
-              <span className="text-[#a35a4f]">to leave flat.</span>
-            </h2>
-          </MotionIn>
-          <MotionIn delay={0.1} className="max-w-xs text-sm leading-6 text-[#293342]/65">
-            Each project started as a question. The interesting part was making the answer feel
-            alive.
-          </MotionIn>
-        </div>
+      <section id="builds" className="mx-auto max-w-[1380px] px-5 py-24 sm:px-8 lg:px-12 lg:py-32">
 
-        {/* PROJECTS CARDS 
-        <div className="grid gap-5 md:grid-cols-2">
+
+          <MotionIn>
+            <SectionLabel number="02">Selected builds</SectionLabel>
+          </MotionIn>
+          <div className="mb-14  flex flex-col justify-between gap-6 md:flex-row md:items-end">
+
+
+
+
+            <MotionIn>
+              <h2 className="display max-w-2xl text-5xl leading-[.95] tracking-tight sm:text-7xl">
+                Ideas I refused
+                <br />
+                <span className="text-[#a35a4f]">to leave flat.</span>
+              </h2>
+            </MotionIn>
+            <MotionIn delay={0.1} className="max-w-xs text-sm leading-6 text-[#293342]/65">
+              Each project started as a question. The interesting part was making the answer feel
+              alive.
+            </MotionIn>
+          </div>
+
+        
+
+
+        {/* PROJECTS CARDS */}
+        {/* <div className="grid gap-5 md:grid-cols-2">
           {projects.map((project, index) => (
 
             <MotionIn key={project.title} delay={index * 0.06}>
@@ -540,225 +549,18 @@ export default function Portfolio() {
               </article>
             </MotionIn>
           ))}
-        </div>
-      </section> */}
+        </div> */}
+        
+        <Project projects={projects} />
 
 
-      {/* PROJECTS SECTION - Interactive Horizontal Carousel */}
-      <section
-        id="builds"
-        className="mx-auto max-w-[1380px] px-5 py-24 sm:px-8 lg:px-12 lg:py-32"
-      >
-        <MotionIn>
-          <SectionLabel number="02">Selected builds</SectionLabel>
-        </MotionIn>
 
-        <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <MotionIn>
-            <h2 className="display max-w-2xl text-5xl leading-[.95] tracking-tight sm:text-7xl">
-              Ideas I refused
-              <br />
-              <span className="text-[#a35a4f]">to leave flat.</span>
-            </h2>
-          </MotionIn>
 
-          <MotionIn delay={0.1} className="max-w-xs text-sm leading-6 text-[#293342]/65">
-            Each project started as a question. The interesting part was making
-            the answer feel alive.
-          </MotionIn>
-        </div>
 
-        {/* CAROUSEL HEADER */}
-        <div className="mb-5 flex items-center justify-between">
-          <span className="mono text-[10px] uppercase tracking-[.2em] text-[#293342]/50">
-            Explore the collection
-          </span>
-
-          <span className="mono text-[10px] uppercase tracking-widest text-[#293342]/50">
-            {String(projects.length).padStart(2, "0")} Projects
-            <span className="ml-3">← Scroll →</span>
-          </span>
-        </div>
-
-        {/* HORIZONTAL CAROUSEL */}
-        <div className="project-carousel relative">
-          <div
-            className="
-        grid grid-flow-col
-        auto-cols-[85%]
-        gap-4
-        overflow-x-auto
-        overflow-y-hidden
-        snap-x snap-mandatory
-        pb-6
-        md:auto-cols-[calc((100%-1rem)/2)]
-        lg:auto-cols-[calc((100%-3rem)/3)]
-      "
-            style={{ scrollbarWidth: "thin" }}
-          >
-            {projects.map((project, index) => {
-              const isActive = activeProject === index;
-              const hasActive = activeProject !== null;
-
-              return (
-                <MotionIn key={project.title} delay={index * 0.04}>
-                  <article
-                    onMouseEnter={() => setActiveProject(index)}
-                    onMouseLeave={() => setActiveProject(null)}
-                    onFocus={() => setActiveProject(index)}
-                    onBlur={(e) => {
-                      if (!e.currentTarget.contains(e.relatedTarget)) {
-                        setActiveProject(null);
-                      }
-                    }}
-                    className={`
-                project-card group relative flex h-[490px]
-                flex-col overflow-hidden snap-start
-                border border-[#293342]/20 p-5 sm:p-6
-                transition-all duration-500 ease-out
-                ${isActive ? "scale-[1.015] shadow-2xl z-10" : ""}
-                ${hasActive && !isActive
-                        ? "brightness-[0.48] blur-[1px] scale-[0.98]"
-                        : "brightness-100"
-                      }
-              `}
-                    style={{ backgroundColor: project.color }}
-                    data-testid={`card-project-${index}`}
-                  >
-                    {/* TOP DETAILS */}
-                    <div className="relative z-10 flex items-start justify-between">
-                      <span className="mono text-xs text-[#293342]/55">
-                        {project.number}
-                      </span>
-
-                      <span className="mono text-[10px] uppercase tracking-[.15em] text-[#293342]/55">
-                        {project.year}
-                      </span>
-                    </div>
-
-                    {/* ABSTRACT DECORATION */}
-                    <div
-                      className={`
-                  pointer-events-none absolute -right-10 top-16
-                  h-48 w-48 rounded-full border-[24px]
-                  opacity-20 transition-transform duration-700
-                  ${isActive ? "scale-125 rotate-45" : ""}
-                `}
-                      style={{ borderColor: project.accent }}
-                    />
-
-                    <div
-                      className={`
-                  pointer-events-none absolute right-12 top-28
-                  h-28 w-28 rotate-12 border-2 opacity-60
-                  transition-transform duration-700
-                  ${isActive ? "rotate-45 scale-125" : ""}
-                `}
-                      style={{ borderColor: project.accent }}
-                    />
-
-                    {/* CARD CONTENT */}
-                    <div className="relative z-10 mt-14 bg-red-300 flex flex-1 flex-col">
-                      <div
-                        className="eyebrow"
-                        style={{ color: project.accent }}
-                      >
-                        {project.type}
-                      </div>
-
-                      <h3 className="display mt-2 text-3xl leading-tight tracking-tight sm:text-4xl">
-                        {project.title}
-                      </h3>
-
-                      {/* DESCRIPTION */}
-                      <div className="mt-4">
-                        <p
-                          className={`text-sm leading-6 text-[#293342]/70 ${expandedProject === index
-                            ? "max-h-28 overflow-y-auto pr-1"
-                            : "line-clamp-4"
-                            }`}
-                        >
-                          {project.description}
-                        </p>
-
-                        {project.description?.length > 110 && (
-                          <button
-                            onClick={() =>
-                              setExpandedProject(
-                                expandedProject === index ? null : index
-                              )
-                            }
-                            className="mt-2 mono text-[9px] uppercase tracking-widest underline underline-offset-4 opacity-70 hover:opacity-100"
-                          >
-                            {expandedProject === index ? "Show less ↑" : "Read more ↓"}
-                          </button>
-                        )}
-                      </div>
-
-                      {/* TECHNOLOGY STACK */}
-                      <div className="mt-auto pt-5">
-                        <div className="flex flex-wrap gap-2">
-                          {project.stack.map((item) => (
-                            <span
-                              key={item}
-                              className="border border-[#293342]/20 px-2 py-1 mono text-[9px] uppercase tracking-wide"
-                            >
-                              {item}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* CARD FOOTER */}
-                    <div className="relative z-10 mt-5 flex items-center justify-between border-t border-[#293342]/20 pt-4">
-                      <span className="mono text-[9px] uppercase tracking-widest text-[#293342]/50">
-                        Project {project.number}
-                      </span>
-
-                      <div className="flex gap-2">
-                        {project.github && (
-                          <a
-                            href={project.github}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="ink-button inline-flex items-center gap-1 px-3 py-2 text-xs font-semibold"
-                          >
-                            Code <ArrowUpRight size={14} />
-                          </a>
-                        )}
-
-                        {project.live && (
-                          <a
-                            href={project.live}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="ink-button inline-flex items-center gap-1 px-3 py-2 text-xs font-semibold"
-                          >
-                            Live <ArrowUpRight size={14} />
-                          </a>
-                        )}
-                      </div>
-                    </div>
-
-                  </article>
-                </MotionIn>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* BOTTOM INDICATOR */}
-        <div className="mt-5 flex items-center justify-between">
-          <span className="mono text-[9px] uppercase tracking-widest text-[#293342]/45">
-            Drag to explore
-          </span>
-
-          <span className="mono text-[9px] uppercase tracking-widest text-[#a35a4f]">
-            End of collection — {String(projects.length).padStart(2, "0")}
-          </span>
-        </div>
       </section>
+
+
+      {/* <Project projects={projects} /> */}
 
 
 
